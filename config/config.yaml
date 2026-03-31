@@ -1,0 +1,319 @@
+# Advanced Face Recognition System - Configuration File
+
+# Model Configuration
+model:
+  # Face detector: mtcnn (best accuracy), haar (fastest), dnn (balance), retinaface (advanced)
+  detector: "haar"
+  
+  # Face recognizer: lbph (fast, Termux-friendly), eigenface, fisherface, facenet (accurate), arcface (best)
+  recognizer: "lbph"
+  
+  # Model paths (will be created during training)
+  model_path: "data/models/face_recognizer.yml"
+  labels_path: "data/models/labels.pkl"
+  embeddings_path: "data/embeddings/embeddings.pkl"
+  
+  # Pre-trained model weights (download separately)
+  pretrained_weights:
+    facenet: "data/models/facenet_keras.h5"
+    mtcnn: "data/models/mtcnn_weights/"
+    arcface: "data/models/arcface_weights.pth"
+
+# Detection Settings
+detection:
+  # Minimum face size in pixels (smaller = more detections but slower)
+  min_face_size: 40
+  
+  # Detection confidence threshold (0.0-1.0, higher = fewer false positives)
+  confidence_threshold: 0.90
+  
+  # Scale factor for image pyramid (smaller = more accurate but slower)
+  scale_factor: 0.709
+  
+  # Minimum neighbors for Haar cascades (higher = fewer false positives)
+  min_neighbors: 3
+  
+  # MTCNN thresholds for three stages [stage1, stage2, stage3]
+  mtcnn_thresholds: [0.6, 0.7, 0.7]
+  
+  # Face quality settings
+  quality_check:
+    enabled: true
+    min_quality_score: 0.5
+    check_blur: true
+    check_brightness: true
+    check_pose: true
+    blur_threshold: 100  # Laplacian variance threshold
+    brightness_range: [40, 220]  # Min/max acceptable brightness
+    max_pitch_angle: 30  # Degrees
+    max_yaw_angle: 45    # Degrees
+    max_roll_angle: 30   # Degrees
+
+# Recognition Settings
+recognition:
+  # Distance threshold for face matching (lower = stricter)
+  # LBPH: 50-80, FaceNet: 0.6-0.8, ArcFace: 0.5-0.7
+  distance_threshold: 70  # For LBPH
+  
+  # Minimum confidence score to accept recognition (0.0-1.0)
+  min_confidence: 0.7
+  
+  # Number of frames to track before confirming identity
+  tracking_frames: 5
+  
+  # Use per-person adaptive thresholds (improves accuracy)
+  adaptive_threshold: true
+  
+  # Distance metric: euclidean, cosine, manhattan
+  distance_metric: "euclidean"
+  
+  # Enable multi-face recognition in single frame
+  multi_face: true
+  
+  # Maximum faces to process per frame (0 = unlimited)
+  max_faces_per_frame: 5
+
+# Input Source Configuration
+input:
+  # Source type: webcam, ip_camera, rtsp, video, image, folder
+  source: "ip_camera"
+  
+  # Webcam index (0 = default camera)
+  webcam_index: 0
+  
+  # IP camera URL (for DroidCam, IP Webcam apps)
+  ip_camera_url: "http://192.168.101.117:8080/video"
+  
+  # RTSP stream URL
+  rtsp_url: "rtsp://username:password@192.168.1.100:554/stream"
+  
+  # Video file path
+  video_path: "data/test_video.mp4"
+  
+  # Image file or folder path
+  image_path: "data/test_images/"
+  
+  # Input resolution [width, height] - lower for better performance
+  resolution: [640, 480]
+  
+  # Frame skip for video processing (process every Nth frame)
+  frame_skip: 1
+
+# Training Configuration
+training:
+  # Training data directory
+  train_data_dir: "data/raw/train"
+  
+  # Test data directory (for evaluation)
+  test_data_dir: "data/raw/test"
+  
+  # Train/test split ratio if test_data_dir is empty
+  test_split: 0.2
+  
+  # Data augmentation settings
+  augmentation:
+    enabled: true
+    augmentation_factor: 5  # Generate N augmented images per original
+    horizontal_flip: true
+    rotation_range: 15  # Degrees
+    brightness_range: [0.8, 1.2]
+    zoom_range: [0.9, 1.1]
+    width_shift_range: 0.1
+    height_shift_range: 0.1
+    
+  # Preprocessing
+  preprocessing:
+    face_alignment: true
+    histogram_equalization: true
+    normalize: true
+    resize_to: [160, 160]  # Face size for recognition
+    
+  # Training parameters
+  batch_size: 32
+  epochs: 100  # For deep learning models
+  learning_rate: 0.001
+  early_stopping_patience: 10
+  
+  # Validation
+  cross_validation_folds: 5
+  
+  # Model saving
+  save_best_only: true
+  checkpoint_dir: "data/models/checkpoints"
+
+# Performance Settings
+performance:
+  # Target FPS (will skip frames if necessary)
+  target_fps: 30
+  
+  # Maximum frame skip before dropping (prevents lag)
+  max_frame_skip: 5
+  
+  # Enable GPU acceleration (if available)
+  use_gpu: false
+  
+  # GPU device ID (for multi-GPU systems)
+  gpu_device: 0
+  
+  # Enable face tracking (reduces per-frame detection overhead)
+  enable_tracking: true
+  
+  # Tracking algorithm: kcf, csrt, mosse, medianflow
+  tracker_type: "kcf"
+  
+  # Maximum tracking failures before re-detection
+  max_track_failures: 10
+  
+  # Cache embeddings for faster recognition
+  cache_embeddings: true
+  
+  # Number of worker threads (0 = auto)
+  num_workers: 0
+  
+  # Optimize for: speed, accuracy, balanced
+  optimization_mode: "balanced"
+
+# Output Settings
+output:
+  # Enable display window (disable for headless operation)
+  display: true
+  
+  # Window resolution [width, height]
+  display_resolution: [320, 240]
+  
+  # Show FPS counter
+  show_fps: true
+  
+  # Show confidence scores
+  show_confidence: true
+  
+  # Show face landmarks
+  show_landmarks: false
+  
+  # Show face bounding boxes
+  show_boxes: true
+  
+  # Show tracking IDs
+  show_tracking_ids: true
+  
+  # Bounding box colors [recognized, unrecognized, low_confidence]
+  box_colors:
+    recognized: [0, 255, 0]      # Green
+    unrecognized: [0, 0, 255]    # Red
+    low_confidence: [0, 165, 255] # Orange
+  
+  # Box thickness
+  box_thickness: 2
+  
+  # Font settings
+  font_scale: 0.7
+  font_thickness: 2
+  
+  # Save results
+  save_results: true
+  output_dir: "results"
+  
+  # Save recognized faces
+  save_recognized: false
+  save_unrecognized: false
+  max_save_per_person: 50
+  
+  # Video recording
+  record_video: false
+  video_output_path: "results/output.mp4"
+  video_codec: "mp4v"  # mp4v, XVID, H264
+  video_fps: 30
+
+# Logging Settings
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # Log to console
+  console: true
+  
+  # Log to file
+  file: true
+  log_file: "logs/face_recognition.log"
+  
+  # Log rotation
+  max_log_size_mb: 10
+  backup_count: 5
+  
+  # Log performance metrics
+  log_performance: true
+  performance_interval: 10  # seconds
+  
+  # Debug visualization (saves debug images)
+  debug_mode: false
+  debug_output_dir: "logs/debug"
+
+# Advanced Settings
+advanced:
+  # Anti-spoofing (basic liveness detection)
+  anti_spoofing:
+    enabled: false
+    method: "eye_blink"  # eye_blink, motion, texture
+    blink_threshold: 0.2
+    motion_threshold: 10
+  
+  # Face clustering for unknown faces
+  clustering:
+    enabled: false
+    algorithm: "dbscan"  # dbscan, kmeans, hierarchical
+    min_cluster_size: 5
+  
+  # Age and gender estimation
+  demographics:
+    enabled: false
+    model_path: "data/models/age_gender_model.caffemodel"
+  
+  # Emotion recognition
+  emotion_recognition:
+    enabled: false
+    model_path: "data/models/emotion_model.h5"
+  
+  # Mask detection
+  mask_detection:
+    enabled: false
+    model_path: "data/models/mask_detector.model"
+
+# Cascade Files (for Haar-based detection)
+cascades:
+  face: "cascades/haarcascade_frontalface_default.xml"
+  eye: "cascades/haarcascade_eye.xml"
+  smile: "cascades/haarcascade_smile.xml"
+  profile: "cascades/haarcascade_profileface.xml"
+
+# Notifications (optional)
+notifications:
+  enabled: false
+  on_unknown_face: false
+  on_recognized_face: false
+  webhook_url: ""
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender: "your_email@gmail.com"
+    password: "your_password"
+    recipient: "recipient@gmail.com"
+
+# API Settings (if using web interface)
+api:
+  enabled: false
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  cors_enabled: true
+  authentication: false
+  api_key: "your_secure_api_key_here"
+
+# Paths
+paths:
+  base_dir: "."
+  data_dir: "data"
+  models_dir: "data/models"
+  cascades_dir: "cascades"
+  results_dir: "results"
+  logs_dir: "logs"

@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project-specific
+data/raw/train/*/
+data/raw/test/*/
+data/processed/
+data/models/*.pkl
+data/models/*.yml
+data/models/*.h5
+data/models/*.pth
+data/models/*.caffemodel
+data/embeddings/
+results/
+logs/*.log
+logs/debug/
+
+# Keep directory structure
+!data/raw/train/.gitkeep
+!data/raw/test/.gitkeep
+!data/processed/.gitkeep
+!data/models/.gitkeep
+!data/embeddings/.gitkeep
+!results/.gitkeep
+!logs/.gitkeep
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment variables
+.env
+.env.local
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.cache
+
+# Large files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.zip
+*.tar.gz
+
+# Model weights (too large for git)
+*.weights
+*.pb
+*.onnx
+
+# Keep README files
+!**/README.txt
+!**/README.md

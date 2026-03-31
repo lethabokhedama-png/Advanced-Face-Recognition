@@ -1,0 +1,68 @@
+# Core Dependencies
+numpy>=1.21.0
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+Pillow>=9.0.0
+
+# Deep Learning Frameworks
+# Note: For Termux, you may need to install TensorFlow Lite instead of full TensorFlow
+# tensorflow>=2.12.0  # Uncomment if you have enough resources
+# torch>=2.0.0  # Uncomment for PyTorch-based models
+# torchvision>=0.15.0
+
+# Face Recognition Libraries
+#-*face-recognition>=1.3.0  # dlib-based face recognition (may require compilation on Termux)
+#-*deepface>=0.0.79  # Hybrid face recognition framework
+mtcnn>=0.1.1  # Multi-task CNN for face detection
+
+# Alternative: Lightweight options for Termux
+# facenet-pytorch>=2.5.3  # Lighter alternative
+# insightface>=0.7.3  # High-performance face analysis
+
+# Data Processing
+#scikit-learn>=1.0.0
+scipy>=1.7.0
+pandas>=1.3.0
+
+# Image Augmentation
+imgaug>=0.4.0
+albumentations>=1.3.0
+
+# Visualization
+matplotlib>=3.5.0
+seaborn>=0.12.0
+plotly>=5.0.0
+
+# Configuration and Utilities
+PyYAML>=6.0
+tqdm>=4.65.0
+python-dotenv>=0.19.0
+
+# Logging and Monitoring
+loguru>=0.6.0
+
+# Optional: Performance optimization
+# onnx>=1.14.0  # For model optimization
+# onnxruntime>=1.15.0
+
+# Optional: Video processing
+moviepy>=1.0.3
+
+# Optional: API/Web interface
+flask>=2.3.0
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# Development Dependencies (optional)
+pytest>=7.4.0
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.4.0
+
+# Note for Termux users:
+# Some packages may require additional setup:
+# 1. dlib: pkg install cmake python-numpy; pip install dlib
+# 2. opencv: pkg install opencv-python
+# 3. scipy: pkg install python-scipy (from termux repo is faster)
+# 4. For TensorFlow: Use tensorflow-lite or tensorflow-cpu
+#    pip install --extra-index-url https://google-coral.github.io/py-repo/ tflite_runtime

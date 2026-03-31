@@ -1,0 +1,45 @@
+# Termux-Optimized Requirements
+# Minimal dependencies for running face recognition on mobile devices
+
+# Core Dependencies (Essential)
+numpy>=1.21.0
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+Pillow>=9.0.0
+
+# Lightweight Face Recognition (Choose ONE based on your needs)
+# Option 1: face_recognition (requires dlib, more accurate but heavier)
+# face-recognition>=1.3.0
+
+# Option 2: MTCNN + Basic Recognition (lightweight, good balance)
+mtcnn>=0.1.1
+keras>=2.12.0
+tensorflow>=2.12.0  # or tensorflow-lite for mobile
+
+# Data Processing (Lightweight)
+scikit-learn>=1.0.0
+
+# Configuration
+PyYAML>=6.0
+tqdm>=4.65.0
+
+# Logging
+loguru>=0.6.0
+
+# Image Augmentation (Optional - lightweight)
+imgaug>=0.4.0
+
+# Visualization (Optional)
+matplotlib>=3.5.0
+
+# Installation order for Termux:
+# 1. pkg update && pkg upgrade
+# 2. pkg install python cmake clang build-essential libjpeg-turbo libpng
+# 3. pkg install opencv python-numpy scipy
+# 4. pip install --upgrade pip
+# 5. pip install -r requirements-termux.txt
+
+# Notes:
+# - If dlib fails, skip face_recognition and use MTCNN + custom embeddings
+# - For best performance, use TensorFlow Lite: pip install tflite-runtime
+# - Some packages may need --no-binary flag: pip install --no-binary :all: packagename

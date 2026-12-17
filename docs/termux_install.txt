@@ -1,0 +1,28 @@
+step 1
+* start the environment
+
+```
+bash start-ubuntu.sh
+```
+
+step 2
+* start the python-libraries enviro
+
+```
+source ~/afr-venv/bin/activate
+```
+
+step 3 
+* go to symbolink folder(connect to /storage/shared/)
+```
+cd ~/termux-shared/Advanced-Face-Recognition
+```
+
+step 4 
+* train model using config file to set preferences
+
+``
+python src/train.py --train-dir data/raw/train --augment --config config/config.yaml
+```
+step 5
+* start GUI vnc
